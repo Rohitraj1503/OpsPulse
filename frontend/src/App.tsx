@@ -73,4 +73,5 @@ function WorkspacePage({page,notify}:any){
   {selected&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><div className="eyebrow">RECORD DETAILS</div><h2>{selected}</h2></div><button className="icon-button" onClick={()=>setSelected(null)}><X/></button></div><p className="muted">Record details and available actions (demo data).</p><div className="detail-actions"><button className="btn secondary" onClick={()=>notify('Edit mode is a frontend prototype')}>Edit record</button><button className="btn secondary" onClick={()=>notify('Record archived in preview only')}>Archive</button></div></div></div>}
  </div>
 }
-\nexport default App;
+
+export default App;
