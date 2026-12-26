@@ -35,7 +35,7 @@ class OwnerHomePage extends StatelessWidget {
       appBar: AppBar(
         titleSpacing: 18,
         title: Row(children: [
-          const Icon(Icons.pulse, color: lime, size: 27),
+          const Icon(Icons.monitor_heart_outlined, color: lime, size: 27),
           const SizedBox(width: 8),
           const Text('OpsPulse', style: TextStyle(fontWeight: FontWeight.w800)),
         ]),
@@ -76,7 +76,6 @@ class OwnerHomePage extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(9),
                     color: const Color(0xFF19231D),
-                    image: const DecorationImage(image: AssetImage(''), fit: BoxFit.cover, onError: _ignoreImageError),
                   ),
                   child: const Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Icon(Icons.map_outlined, color: lime, size: 34),
@@ -119,8 +118,6 @@ class OwnerHomePage extends StatelessWidget {
     );
   }
 }
-
-void _ignoreImageError(Object error, StackTrace? stackTrace) {}
 
 class MetricCard extends StatelessWidget {
   const MetricCard({super.key, required this.icon, required this.label, required this.value, required this.change});
