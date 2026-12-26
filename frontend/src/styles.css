@@ -87,3 +87,5 @@ body{background:#0c1017}
  .quick-dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .expense-content{justify-content:space-around}
 }
+
+.vehicle-cell{display:flex;align-items:center;gap:9px;min-width:175px}.vehicle-cell img{width:58px;height:38px;object-fit:cover;border-radius:7px;border:1px solid #3b493f;background:#17201a;flex:0 0 58px}.vehicle-cell span{display:flex;flex-direction:column;gap:3px}.vehicle-cell b{font-size:9px;color:#e7eee8}.vehicle-cell small{font-size:8px;color:#87958b}
