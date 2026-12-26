@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react';
-import {Activity,LayoutDashboard,Truck,CarFront,Users,Package,Route,Boxes,Wallet,ChartNoAxesCombined,Settings,Command,ClipboardList,Search,Bell,HelpCircle,ChevronDown,Plus,CalendarDays,ArrowUpRight,ArrowDownRight,MapPin,Fuel,Wrench,Clock3,MoreHorizontal,Download,Filter,Menu,X,Sparkles,Send,FileSpreadsheet,ShieldCheck,CheckCircle2,AlertTriangle,SlidersHorizontal,Building2,UserRound,Navigation,CircleDollarSign,FileText,Layers,Workflow,LifeBuoy} from 'lucide-react';
+import {Activity,LayoutDashboard,Truck,CarFront,Users,Package,Route,Boxes,Wallet,ChartNoAxesCombined,Settings as SettingsIcon,Command,ClipboardList,Search,Bell,HelpCircle,ChevronDown,Plus,CalendarDays,ArrowUpRight,ArrowDownRight,MapPin,Fuel,Wrench,Clock3,MoreHorizontal,Download,Filter,Menu,X,Sparkles,Send,FileSpreadsheet,ShieldCheck,CheckCircle2,AlertTriangle,SlidersHorizontal,Building2,UserRound,Navigation,CircleDollarSign,FileText,Layers,Workflow,LifeBuoy} from 'lucide-react';
 import {Area,AreaChart,CartesianGrid,ResponsiveContainer,Tooltip,XAxis,YAxis,BarChart,Bar} from 'recharts';
 
 type Page='Dashboard'|'Fleet'|'Vehicles'|'Drivers'|'Deliveries'|'Trips & Routes'|'Inventory'|'Expenses'|'Finance'|'Customers'|'Suppliers'|'AI Module Builder'|'Form Builder'|'Workflow Builder'|'Excel Import'|'Reports & Analytics'|'User Management'|'Settings';
@@ -8,7 +8,7 @@ const nav:{group:string;items:{label:Page;icon:any}[]}[]=[
 {group:'OPERATIONS',items:[{label:'Fleet',icon:Truck},{label:'Vehicles',icon:CarFront},{label:'Drivers',icon:Users},{label:'Deliveries',icon:Package},{label:'Trips & Routes',icon:Route}]},
 {group:'BUSINESS',items:[{label:'Inventory',icon:Boxes},{label:'Expenses',icon:Wallet},{label:'Finance',icon:CircleDollarSign},{label:'Customers',icon:Users},{label:'Suppliers',icon:Building2}]},
 {group:'BUILDER & AUTOMATION',items:[{label:'AI Module Builder',icon:Sparkles},{label:'Form Builder',icon:ClipboardList},{label:'Workflow Builder',icon:Workflow},{label:'Excel Import',icon:FileSpreadsheet}]},
-{group:'REPORTS & ADMIN',items:[{label:'Reports & Analytics',icon:ChartNoAxesCombined},{label:'User Management',icon:UserRound},{label:'Settings',icon:Settings}]}
+{group:'REPORTS & ADMIN',items:[{label:'Reports & Analytics',icon:ChartNoAxesCombined},{label:'User Management',icon:UserRound},{label:'Settings',icon:SettingsIcon}]}
 ];
 const trend=[{d:'Dec 1',deliveries:190,trips:120,expenses:85},{d:'Dec 5',deliveries:260,trips:160,expenses:110},{d:'Dec 9',deliveries:220,trips:145,expenses:130},{d:'Dec 13',deliveries:350,trips:220,expenses:145},{d:'Dec 17',deliveries:300,trips:205,expenses:180},{d:'Dec 21',deliveries:420,trips:260,expenses:210},{d:'Dec 26',deliveries:470,trips:310,expenses:240}];
 const vehicles=[['BR01AB1234','Tata Ultra · 7.5 Ton','Running','68 km/h','Chennai → Bengaluru'],['JH10CD5678','Ashok Leyland · 10 Ton','On Trip','52 km/h','Dhanbad → Ranchi'],['UP14EF9012','Eicher · 5 Ton','Idle','0 km/h','No active route'],['KA03GH1122','Tata Ace · 2 Ton','Service','—','Workshop']];
