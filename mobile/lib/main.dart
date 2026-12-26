@@ -98,7 +98,60 @@ class _Metric extends StatelessWidget {const _Metric({required this.icon,require
 class _SectionCard extends StatelessWidget{const _SectionCard({required this.title,required this.child,this.trailing});final String title;final Widget child;final String? trailing;@override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(15),border:Border.all(color:const Color(0xFF303C34))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Text(title,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:14)),const Spacer(),if(trailing!=null)Text(trailing!,style:const TextStyle(color:lime,fontSize:10))]),const SizedBox(height:13),child]));}
 class _TaskLine extends StatelessWidget{const _TaskLine({required this.title,required this.sub,required this.tag});final String title,sub,tag;@override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.only(bottom:13),child:Row(children:[const Icon(Icons.circle_outlined,color:muted,size:17),const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:12,fontWeight:FontWeight.w600)),const SizedBox(height:3),Text(sub,style:TextStyle(color:muted,fontSize:10))])),Text(tag,style:const TextStyle(color:lime,fontSize:10))]));}
 
-class FleetPage extends StatelessWidget{const FleetPage({super.key});final data=const [['JH10AB1234','Tata Ultra · 7.5 Ton','Running'],['BR01CD4567','Ashok Leyland · 10 Ton','On Trip'],['TN09EF7890','Eicher · 5 Ton','Idle'],['KA03GH1122','Tata Ace · 2 Ton','Service']];@override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(18),children:[const _PageHeader(title:'Fleet',subtitle:'Vehicles and live fleet status'),const SizedBox(height:18),const _Tabs(labels:['Vehicles','Drivers','Live Map']),const SizedBox(height:14),TextField(decoration:const InputDecoration(prefixIcon:Icon(Icons.search),hintText:'Search vehicle, number...')),const SizedBox(height:12),for(final v in data)Container(margin:const EdgeInsets.only(bottom:10),padding:const EdgeInsets.all(13),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(14),border:Border.all(color:const Color(0xFF303C34))),child:Row(children:[Container(width:57,height:52,decoration:BoxDecoration(color:panel2,borderRadius:BorderRadius.circular(10)),child:const Icon(Icons.local_shipping_outlined,color:lime,size:27)),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(v[0],style:const TextStyle(fontWeight:FontWeight.bold)),Text(v[1],style:TextStyle(color:muted,fontSize:10)),const SizedBox(height:6),_Status(text:v[2])])),const Icon(Icons.more_vert,color:muted)])])]);}
+class FleetPage extends StatefulWidget{const FleetPage({super.key});@override State<FleetPage> createState()=>_FleetPageState();}
+class _FleetPageState extends State<FleetPage>{
+ int tab=0;
+ final data=const [['JH10AB1234','Tata Ultra · 7.5 Ton','Running','68 km/h'],['BR01CD4567','Ashok Leyland · 10 Ton','On Trip','52 km/h'],['TN09EF7890','Eicher · 5 Ton','Idle','0 km/h'],['KA03GH1122','Tata Ace · 2 Ton','Service','—']];
+ @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.fromLTRB(18,18,18,100),children:[
+ const _PageHeader(title:'Fleet',subtitle:'Vehicles, drivers and live fleet simulator'),
+ const SizedBox(height:18),
+ Row(children:[for(int i=0;i<3;i++)Expanded(child:GestureDetector(onTap:()=>setState(()=>tab=i),child:Container(margin:EdgeInsets.only(right:i==2?0:6),padding:const EdgeInsets.symmetric(vertical:11),decoration:BoxDecoration(color:tab==i?const Color(0xFF2A452B):panel,borderRadius:BorderRadius.circular(10),border:Border.all(color:tab==i?lime:const Color(0xFF303C34))),child:Text(['Vehicles','Drivers','Live Map'][i],textAlign:TextAlign.center,style:TextStyle(color:tab==i?lime:muted,fontWeight:FontWeight.w600,fontSize:11)))))]),
+ const SizedBox(height:14),
+ if(tab==2) ...[
+ const _FleetSimulator(),
+ const SizedBox(height:14),
+ const _SectionCard(title:'Vehicles on route',child:Column(children:[_TaskLine(title:'JH10AB1234 · 68 km/h',sub:'Chennai → Bengaluru',tag:'Moving'),_TaskLine(title:'BR01CD4567 · 52 km/h',sub:'Dhanbad → Ranchi',tag:'Moving'),_TaskLine(title:'TN09EF7890 · Parked',sub:'Eicher · 5 Ton',tag:'Idle')]))
+ ] else if(tab==1) ...[
+ const _SectionCard(title:'Driver Directory',child:Column(children:[
+ _DriverRow(name:'Amit Kumar',role:'28 Trips · 98% On-time',avatar:'https://i.pravatar.cc/150?img=12',status:'On Duty'),
+ _DriverRow(name:'Sandeep Yadav',role:'26 Trips · 96% On-time',avatar:'https://i.pravatar.cc/150?img=13',status:'On Duty'),
+ _DriverRow(name:'Ravi Prakash',role:'24 Trips · 94% On-time',avatar:'https://i.pravatar.cc/150?img=14',status:'Available'),
+ _DriverRow(name:'Vikash Singh',role:'18 Trips · 92% On-time',avatar:'https://i.pravatar.cc/150?img=15',status:'Off Duty')
+ ]))
+ ] else ...[
+ TextField(decoration:const InputDecoration(prefixIcon:Icon(Icons.search),hintText:'Search vehicle, number...')),
+ const SizedBox(height:12),
+ for(final v in data)Container(margin:const EdgeInsets.only(bottom:10),padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(14),border:Border.all(color:const Color(0xFF303C34))),child:Row(children:[
+ ClipRRect(borderRadius:BorderRadius.circular(10),child:Image.network('https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg',width:82,height:62,fit:BoxFit.cover,errorBuilder:(_,__,___)=>Container(width:82,height:62,color:panel2,child:const Icon(Icons.local_shipping,color:lime,size:32)))),
+ const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(v[0],style:const TextStyle(fontWeight:FontWeight.bold)),Text(v[1],style:TextStyle(color:muted,fontSize:10)),const SizedBox(height:5),Row(children:[_Status(text:v[2]),const SizedBox(width:8),Text(v[3],style:const TextStyle(color:lime,fontSize:10))])])),const Icon(Icons.chevron_right,color:muted)
+ ]))
+ ]
+ ]);
+}
+class _DriverRow extends StatelessWidget{const _DriverRow({required this.name,required this.role,required this.avatar,required this.status});final String name,role,avatar,status;@override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.only(bottom:14),child:Row(children:[ClipOval(child:Image.network(avatar,width:48,height:48,fit:BoxFit.cover,errorBuilder:(_,__,___)=>Container(width:48,height:48,color:panel2,child:const Icon(Icons.person,color:lime)))),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(name,style:const TextStyle(fontWeight:FontWeight.bold,fontSize:13)),Text(role,style:TextStyle(color:muted,fontSize:10))])),_Status(text:status)]));}
+class _FleetSimulator extends StatefulWidget{const _FleetSimulator();@override State<_FleetSimulator> createState()=>_FleetSimulatorState();}
+class _FleetSimulatorState extends State<_FleetSimulator> with SingleTickerProviderStateMixin{
+ late final AnimationController controller;
+ @override void initState(){super.initState();controller=AnimationController(vsync:this,duration:const Duration(seconds:12))..repeat();}
+ @override void dispose(){controller.dispose();super.dispose();}
+ @override Widget build(BuildContext context)=>Container(height:300,clipBehavior:Clip.antiAlias,decoration:BoxDecoration(color:const Color(0xFF101B17),borderRadius:BorderRadius.circular(16),border:Border.all(color:const Color(0xFF35443A))),child:Stack(children:[
+ Positioned.fill(child:CustomPaint(painter:_RoadMapPainter())),
+ const Positioned(left:14,top:13,child:Text('LIVE FLEET SIMULATOR',style:TextStyle(color:lime,fontSize:10,fontWeight:FontWeight.w800,letterSpacing:1))),
+ const Positioned(left:14,top:32,child:Text('Chennai · Demo map',style:TextStyle(color:Colors.white70,fontSize:10))),
+ Positioned.fill(child:AnimatedBuilder(animation:controller,builder:(_,__)=>CustomPaint(painter:_VehicleRoutePainter(controller.value)))),
+ _movingVehicle(.16,.47,'BR01AB1234',Icons.local_shipping),
+ _movingVehicle(.63,.29,'JH10CD5678',Icons.local_shipping),
+ _movingVehicle(.73,.72,'UP14EF9012',Icons.local_taxi),
+ const Positioned(left:12,bottom:12,child:_MapLegend()),
+ const Positioned(right:12,bottom:12,child:Text('SIMULATED GPS · NOT LIVE',style:TextStyle(color:Colors.white54,fontSize:8,fontWeight:FontWeight.bold)))
+ ]));
+ Widget _movingVehicle(double x,double y,String label,IconData icon)=>AnimatedBuilder(animation:controller,builder:(context,_) {final shift=(controller.value-.5)*.045;return Align(alignment:Alignment(x*2-1+shift,y*2-1),child:Container(padding:const EdgeInsets.symmetric(horizontal:7,vertical:5),decoration:BoxDecoration(color:const Color(0xFF17231C),borderRadius:BorderRadius.circular(9),border:Border.all(color:lime.withOpacity(.85)),boxShadow:[BoxShadow(color:lime.withOpacity(.14),blurRadius:12)]),child:Row(mainAxisSize:MainAxisSize.min,children:[Icon(icon,color:lime,size:15),const SizedBox(width:4),Text(label,style:const TextStyle(fontSize:8,fontWeight:FontWeight.bold))])));});
+}
+class _MapLegend extends StatelessWidget{const _MapLegend();@override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.all(8),decoration:BoxDecoration(color:bg.withOpacity(.85),borderRadius:BorderRadius.circular(9)),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[_LegendDot(color:lime,label:'Moving · 2'),_LegendDot(color:Color(0xFFE6C44D),label:'Idle · 1') ]));}
+class _LegendDot extends StatelessWidget{const _LegendDot({required this.color,required this.label});final Color color;final String label;@override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.symmetric(vertical:2),child:Row(children:[Container(width:6,height:6,decoration:BoxDecoration(color:color,shape:BoxShape.circle)),const SizedBox(width:5),Text(label,style:const TextStyle(color:Colors.white,fontSize:9))]));}
+class _RoadMapPainter extends CustomPainter{@override void paint(Canvas canvas,Size size){final road=Paint()..color=const Color(0xFF26372F)..strokeWidth=7..style=PaintingStyle.stroke..strokeCap=StrokeCap.round;final minor=Paint()..color=const Color(0xFF1D2B25)..strokeWidth=3..style=PaintingStyle.stroke;for(int i=0;i<5;i++){final p=Path()..moveTo(-20,size.height*(.15+i*.2))..cubicTo(size.width*.25,size.height*(.05+i*.2),size.width*.65,size.height*(.3+i*.12),size.width+20,size.height*(.12+i*.18));canvas.drawPath(p,i.isEven?road:minor);}for(int i=0;i<5;i++){final p=Path()..moveTo(size.width*(.12+i*.2),-10)..cubicTo(size.width*(.3+i*.1),size.height*.3,size.width*(.1+i*.2),size.height*.7,size.width*(.22+i*.16),size.height+10);canvas.drawPath(p,minor);}final grid=Paint()..color=lime.withOpacity(.035)..strokeWidth=1;for(int i=1;i<8;i++)canvas.drawLine(Offset(size.width*i/8,0),Offset(size.width*i/8,size.height),grid);}@override bool shouldRepaint(covariant CustomPainter oldDelegate)=>false;}
+class _VehicleRoutePainter extends CustomPainter{_VehicleRoutePainter(this.t);final double t;@override void paint(Canvas canvas,Size size){final p=Paint()..color=lime.withOpacity(.8)..strokeWidth=2..style=PaintingStyle.stroke;final path=Path()..moveTo(0,size.height*.75)..cubicTo(size.width*.2,size.height*.6,size.width*.24,size.height*.3,size.width*.45,size.height*.48)..cubicTo(size.width*.65,size.height*.7,size.width*.72,size.height*.12,size.width,size.height*.3);canvas.drawPath(path,p);final dot=Paint()..color=lime..style=PaintingStyle.fill;final m=PathMetricList(path).point(t);canvas.drawCircle(m,4,dot);}@override bool shouldRepaint(covariant _VehicleRoutePainter old)=>old.t!=t;}
+class PathMetricList{static Offset point(Path path,double t){final metrics=path.computeMetrics().toList();if(metrics.isEmpty)return Offset.zero;final metric=metrics.first;final tangent=metric.getTangentForOffset(metric.length*t.clamp(0,1));return tangent?.position??Offset.zero;}}
 class DriverTripPage extends StatelessWidget {
  const DriverTripPage({super.key});
  @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(18),children:[
